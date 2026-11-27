@@ -28,6 +28,7 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    .hero[id], .section[id] { scroll-margin-top: 90px; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
     .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
@@ -302,6 +303,9 @@
       const range = root.scrollHeight - root.clientHeight;
       const progress = range > 0 ? root.scrollTop / range : 0;
       progressBar.style.transform = `scaleX(${progress})`;
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach(element => {
+        if (element.getBoundingClientRect().bottom < 0) element.classList.add('is-visible');
+      });
       progressFrame = false;
     };
     window.addEventListener('scroll', () => {
